@@ -1,0 +1,11 @@
+{
+  "name": "typepad-weakness-practice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Typepad 中文错字、慢字与专项练习",
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "test:browser": "node tests/run-browser.cjs"
+  }
+}

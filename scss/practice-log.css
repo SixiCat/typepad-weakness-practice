@@ -1,0 +1,141 @@
+/* Local extension: practice key log viewer. Keep upstream stylesheet intact. */
+#practice-log-dialog, .practice-log-alert {
+   --log-bg: #fff;
+   --log-ink: #263341;
+   --log-muted: #627181;
+   --log-border: #dce3e9;
+   --log-soft: #f1f6fa;
+   --log-accent: #23778c;
+   --log-danger: #c54343;
+   --log-warn: #b56b12;
+}
+body.black #practice-log-dialog, body.black .practice-log-alert {
+   --log-bg: #222a31;
+   --log-ink: #e4ebef;
+   --log-muted: #a8b4bd;
+   --log-border: #46515b;
+   --log-soft: #2e3942;
+   --log-accent: #7ed4db;
+   --log-danger: #ff8c8c;
+   --log-warn: #f0b56d;
+}
+.practice-log-entry-group button.practice-log-open {
+   -webkit-appearance: none;
+   appearance: none;
+   border-radius: 0;
+}
+.practice-log-alert {
+   position: fixed;
+   right: 18px;
+   bottom: 18px;
+   z-index: 90;
+   max-width: min(460px, calc(100vw - 36px));
+   padding: 12px 16px;
+   border: 1px solid var(--log-danger);
+   border-radius: 8px;
+   background: var(--log-bg);
+   color: var(--log-danger);
+   box-shadow: 0 10px 35px #0003;
+   font-size: 13px;
+   line-height: 1.5;
+}
+#practice-log-dialog {
+   box-sizing: border-box;
+   width: min(1160px, 96vw);
+   max-height: 92vh;
+   margin: auto;
+   padding: 22px;
+   border: 1px solid var(--log-border);
+   border-radius: 12px;
+   background: var(--log-bg);
+   color: var(--log-ink);
+   box-shadow: 0 20px 80px #0005;
+   overflow: auto;
+}
+#practice-log-dialog::backdrop { background: #17233099; }
+#practice-log-dialog h2 { margin: 0 0 4px; font-size: 24px; }
+#practice-log-dialog h3 { margin: 0; font-size: 18px; }
+#practice-log-dialog h4 { margin: 20px 0 10px; font-size: 16px; }
+#practice-log-dialog h5 { margin: 0 0 8px; font-size: 15px; }
+#practice-log-dialog p { margin: 8px 0; line-height: 1.6; }
+.practice-log-heading, .practice-log-detail-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.practice-log-detail-heading { align-items: center; padding-top: 16px; border-top: 1px solid var(--log-border); }
+.practice-log-detail-heading > div { display: flex; gap: 8px; }
+#practice-log-dialog button, #practice-log-dialog select, #practice-log-dialog input[type="text"], #practice-log-dialog input[type="date"] {
+   font: inherit;
+   color: var(--log-ink);
+   background: var(--log-bg);
+   border: 1px solid var(--log-border);
+   border-radius: 6px;
+   padding: 7px 10px;
+   font-size: 13px;
+}
+#practice-log-dialog button { cursor: pointer; }
+#practice-log-dialog button:hover { background: var(--log-soft); border-color: var(--log-accent); }
+#practice-log-dialog button.practice-log-danger { color: var(--log-danger); border-color: color-mix(in srgb, var(--log-danger) 45%, var(--log-border)); }
+#practice-log-dialog :focus-visible { outline: 2px solid var(--log-accent); outline-offset: 2px; }
+#practice-log-usage { color: var(--log-muted); font-size: 13px; margin: 0; }
+#practice-log-storage { min-height: 20px; color: var(--log-muted); font-size: 13px; }
+#practice-log-storage.practice-log-error { color: var(--log-danger); }
+.practice-log-settings, .practice-log-filters, .practice-log-actions {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 10px;
+   align-items: center;
+   margin: 12px 0;
+}
+.practice-log-settings { padding: 12px; border: 1px solid var(--log-border); border-radius: 8px; background: var(--log-soft); }
+.practice-log-filters label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.practice-log-settings label { display: grid; grid-template-columns: max-content minmax(220px, 280px); align-items: center; gap: 6px; font-size: 13px; }
+.practice-log-settings input { min-width: 0; width: 100%; }
+.practice-log-settings span { color: var(--log-muted); font-size: 12px; margin-left: auto; }
+.practice-log-table-wrap { max-height: 38vh; overflow: auto; border: 1px solid var(--log-border); border-radius: 8px; }
+#practice-log-dialog table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+#practice-log-dialog th, #practice-log-dialog td { padding: 9px 10px; border-bottom: 1px solid var(--log-border); white-space: nowrap; vertical-align: middle; }
+#practice-log-dialog th { position: sticky; top: 0; z-index: 1; background: var(--log-soft); font-weight: 600; }
+#practice-log-dialog input[type="checkbox"] { display: inline-block; position: static; opacity: 1; accent-color: var(--log-accent); width: 16px; height: 16px; }
+.practice-log-row-actions { display: flex; gap: 6px; }
+.practice-log-row-actions button { padding: 4px 8px !important; font-size: 12px !important; }
+#practice-log-preview { padding: 8px 10px; border-radius: 6px; background: var(--log-soft); color: var(--log-muted); font-size: 13px; }
+#practice-log-notice { color: var(--log-accent); font-size: 13px; min-height: 22px; }
+#practice-log-detail { margin-top: 8px; }
+.practice-log-meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 14px 0; font-size: 13px; line-height: 1.6; }
+.practice-log-meta dt { color: var(--log-muted); }
+.practice-log-meta dd { min-width: 0; word-break: break-word; }
+.practice-log-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px; margin: 12px 0; }
+.practice-log-stat { display: flex; flex-direction: column; gap: 3px; padding: 9px 10px; border: 1px solid var(--log-border); border-radius: 7px; background: var(--log-soft); }
+.practice-log-stat strong { font-size: 18px; }
+.practice-log-stat span { color: var(--log-muted); font-size: 12px; }
+.practice-log-integrity { padding: 10px 12px; border: 1px solid var(--log-border); border-radius: 7px; background: var(--log-soft); font-size: 13px; }
+.practice-log-integrity.is-warning { border-color: var(--log-warn); }
+.practice-log-integrity.is-incomplete { border-color: var(--log-danger); }
+.practice-log-integrity ul { margin: 6px 0 0 20px; padding: 0; line-height: 1.6; }
+.practice-log-rhythm { margin-top: 16px; }
+.practice-log-rhythm h4 { margin-top: 0; }
+.practice-log-rhythm-line { color: var(--log-muted); font-size: 13px; }
+.practice-log-pause-list { margin: 6px 0 0 20px; padding: 0; font-size: 13px; line-height: 1.6; }
+.practice-log-history { display: flex; flex-direction: column; gap: 8px; max-height: 44vh; overflow: auto; padding-right: 3px; }
+.practice-log-char-card { padding: 11px 12px; border: 1px solid var(--log-border); border-radius: 8px; background: var(--log-bg); }
+.practice-log-attempt { margin-top: 8px; padding: 8px 10px; border-left: 3px solid var(--log-accent); background: var(--log-soft); border-radius: 0 6px 6px 0; }
+.practice-log-attempt.is-error { border-left-color: var(--log-danger); }
+.practice-log-attempt.is-uncertain { outline: 1px dashed var(--log-warn); outline-offset: 1px; }
+.practice-log-attempt p { margin: 4px 0; font-size: 13px; }
+.practice-log-key-sequence { font-family: "SFMono-Regular", Consolas, "Courier New", monospace; word-break: break-word; }
+.practice-log-timing-line, .practice-log-omitted { color: var(--log-muted); font-size: 12px !important; }
+.practice-log-raw { margin-top: 16px; border: 1px solid var(--log-border); border-radius: 8px; padding: 10px 12px; }
+.practice-log-raw summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+.practice-log-raw-list { list-style: none; margin: 10px 0 0; padding: 0; max-height: 38vh; overflow: auto; font-size: 12px; line-height: 1.55; }
+.practice-log-raw-list li { padding: 3px 0; border-bottom: 1px dashed var(--log-border); }
+.practice-log-raw-head { display: inline-block; min-width: 190px; color: var(--log-accent); font-family: "SFMono-Regular", Consolas, "Courier New", monospace; }
+.practice-log-raw-desc { color: var(--log-muted); font-family: "SFMono-Regular", Consolas, "Courier New", monospace; word-break: break-word; }
+.weakness-log-link { padding: 4px 8px !important; font-size: 12px !important; }
+.weakness-practicing .tool-bar .btn-group:not(.weakness-entry-group):not(.practice-log-entry-group) { opacity: .5; }
+@media (max-width: 700px) {
+   #practice-log-dialog { padding: 14px; }
+   .practice-log-heading, .practice-log-detail-heading { flex-wrap: wrap; }
+   .practice-log-settings label { grid-template-columns: 1fr; gap: 4px; width: 100%; }
+   .practice-log-settings span { margin-left: 0; }
+   .practice-log-meta { grid-template-columns: 1fr; gap: 2px; }
+   .practice-log-meta dt { margin-top: 6px; }
+   .practice-log-raw-head { display: block; min-width: 0; }
+}
